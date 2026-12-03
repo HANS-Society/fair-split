@@ -1,0 +1,16 @@
+{
+  "key": "FS-2",
+  "kind": "build",
+  "title": "Take a part of an amount",
+  "ubai": 26000,
+  "hours": 3,
+  "dependsOn": [],
+  "paths": [
+    "src/portion.js",
+    "tests/unit/portion.test.mjs"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/portion.test.mjs"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "key": "FS-1",
+  "kind": "build",
+  "title": "Share an amount by weights",
+  "ubai": 26000,
+  "hours": 3,
+  "dependsOn": [],
+  "paths": [
+    "src/split.js",
+    "tests/unit/split.test.mjs"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/split.test.mjs"
+  ]
+}
