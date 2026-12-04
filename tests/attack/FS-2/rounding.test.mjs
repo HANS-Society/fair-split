@@ -7,7 +7,7 @@ const SCALE = 10_000n;
 const modes = ['down', 'up', 'half-up'];
 
 test('every possible remainder rounds within the specified interval near MAX', () => {
-  // MAX - 2 ends in 9933, coprime to 10000. Sweeping the rates visits each remainder exactly once.
+  // MAX - 2 ends in 9933, coprime to 10000. Rates 0 through 9999 visit each remainder once.
   const amount = MAX - 2n;
   for (let rate = 0; rate <= 10_000; rate++) {
     const exact = amount * BigInt(rate);
@@ -31,6 +31,10 @@ test('complementary half-up portions gain one unit only when both land on a tie'
     const part = portion(amount, rate, 'half-up');
     const other = portion(amount, 10_000 - rate, 'half-up');
     assert.equal(part + other, amount + BigInt(rate % 2), 'rate ' + rate);
+  }
+  // At 2500 basis points, these amounts split into a quarter and three quarters with nonzero, unequal remainders.
+  for (const offTie of [amount - 1n, amount + 1n]) {
+    assert.equal(portion(offTie, 2500, 'half-up') + portion(offTie, 7500, 'half-up'), offTie);
   }
 });
 
